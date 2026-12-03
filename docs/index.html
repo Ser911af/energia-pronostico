@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pronóstico de demanda de energía · Colombia</title>
+<style>
+:root{--ink:#0e1b2c;--muted:#4f5d70;--paper:#f7f9fc;--line:#dfe6ef;--cobalt:#1e4fd8}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eef6;--muted:#a3b1c4;--paper:#0d1420;--line:#233044;--cobalt:#6f97ff}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 16px} h1{font-size:26px;margin:0 0 4px} .muted{color:var(--muted);font-size:14px}
+.big{font-size:44px;font-weight:700;margin:18px 0 0} .kpi{border-left:4px solid var(--cobalt);padding-left:12px}
+img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+a{color:var(--cobalt)}
+</style></head><body><main>
+<h1>¿Cuánta energía va a consumir Colombia mañana?</h1>
+<p class="muted">Se actualiza solo cada mañana · última actualización 2026-12-02 21:45 (hora Colombia) · último dato real de XM: 2026-11-27</p>
+<p class='big'>262.3 GWh</p><p>Demanda total pronosticada para el <b>2026-12-03</b>, con el pico a las 18:00.</p>
+<img src="grafica.png" alt="Demanda real de los últimos días y pronóstico de mañana">
+<p class='kpi'>Todavía no hay días verificados: XM publica el dato real con unos 3 días de atraso.</p>
+<h2>Pronósticos verificados</h2>
+<p class="muted">Error porcentual absoluto medio por hora (MAPE). Cada pronóstico se emitió antes del día y nunca se reescribe.</p>
+<table><tr><th>Día</th><th>Gradient boosting</th><th>Red neuronal</th><th>Semana pasada</th></tr></table>
+<p class="muted">Datos: demanda comercial del sistema de XM y temperatura de Open-Meteo. Proyecto de <a href="https://sergioandreslopez.com">Sergio Andrés López</a> · <a href="https://github.com/Ser911af/energia-pronostico">código</a>.</p>
+</main></body></html>

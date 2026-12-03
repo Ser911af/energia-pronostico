@@ -1,0 +1,18 @@
+{
+  "periodo_prueba": "2025-11-28 a 2026-11-27",
+  "error_horario_MAPE_%": {
+    "semana_pasada": 3.43,
+    "gradient_boosting": 1.97,
+    "red_neuronal": 2.23
+  },
+  "error_en_festivos_MAPE_%": {
+    "semana_pasada": 11.01,
+    "gradient_boosting": 2.4,
+    "red_neuronal": 3.23
+  },
+  "error_diario_total_MAPE_%": {
+    "semana_pasada": 3.14,
+    "gradient_boosting": 1.66,
+    "red_neuronal": 1.86
+  }
+}
