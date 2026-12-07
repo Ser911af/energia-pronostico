@@ -7,6 +7,7 @@
 
 Uso: python src/datos.py   (solo baja lo que falta)
 """
+import time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -19,6 +20,31 @@ CLIMA = DATA / "temperatura_horaria.csv"
 INICIO = date(2018, 1, 1)
 CIUDADES = {"barranquilla": (10.96, -74.80), "medellin": (6.25, -75.56), "bogota": (4.71, -74.07), "cali": (3.45, -76.53)}
 TZ = "America/Bogota"
+ESPERAS = (10, 30)   # segundos entre intentos: 3 intentos en total
+
+
+def pedir(metodo: str, url: str, **kw) -> requests.Response:
+    """GET/POST con reintentos ante caídas cortas del servicio.
+
+    Reintenta solo lo pasajero: timeout, conexión caída, 429 y 5xx. Un 4xx
+    (petición mal hecha) falla de una, porque repetirla da lo mismo.
+    El 2026-12-04 Open-Meteo no respondió en 120 s y el pronóstico del día
+    se perdió; al día siguiente funcionó igual que siempre.
+    """
+    kw.setdefault("timeout", 60)
+    for intento, espera in enumerate((*ESPERAS, None), start=1):
+        try:
+            r = requests.request(metodo, url, **kw)
+            if r.status_code != 429 and r.status_code < 500:
+                r.raise_for_status()
+                return r
+            error = f"HTTP {r.status_code}"
+        except (requests.Timeout, requests.ConnectionError) as e:
+            error = type(e).__name__
+        if espera is None:
+            raise RuntimeError(f"{url}: falló {intento} veces, la última por {error}")
+        print(f"  {url}: {error}, reintento {intento} en {espera} s")
+        time.sleep(espera)
 
 
 def bajar_xm(desde: date, hasta: date) -> pd.DataFrame:
@@ -26,9 +52,8 @@ def bajar_xm(desde: date, hasta: date) -> pd.DataFrame:
     d = desde
     while d <= hasta:
         h = min(d + timedelta(days=29), hasta)
-        r = requests.post("https://servapibi.xm.com.co/hourly", timeout=120,
-                          json={"MetricId": "DemaCome", "StartDate": str(d), "EndDate": str(h), "Entity": "Sistema"})
-        r.raise_for_status()
+        r = pedir("POST", "https://servapibi.xm.com.co/hourly",
+                  json={"MetricId": "DemaCome", "StartDate": str(d), "EndDate": str(h), "Entity": "Sistema"})
         for item in r.json().get("Items", []):
             vals = item["HourlyEntities"][0]["Values"]
             for k in range(1, 25):
@@ -66,9 +91,8 @@ def actualizar_demanda() -> pd.DataFrame:
 def bajar_clima(url: str, params: dict) -> pd.DataFrame:
     cols = {}
     for ciudad, (lat, lon) in CIUDADES.items():
-        r = requests.get(url, timeout=120, params={"latitude": lat, "longitude": lon, "hourly": "temperature_2m",
-                                                   "timezone": TZ, **params})
-        r.raise_for_status()
+        r = pedir("GET", url, params={"latitude": lat, "longitude": lon, "hourly": "temperature_2m",
+                                      "timezone": TZ, **params})
         j = r.json()["hourly"]
         cols[f"temp_{ciudad}"] = pd.Series(j["temperature_2m"], index=pd.to_datetime(j["time"]))
     out = pd.DataFrame(cols); out.index.name = "fecha_hora"
