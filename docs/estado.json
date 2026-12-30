@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-12-29 13:35",
-  "ultimo_dato_xm": "2026-12-24",
-  "manana": "2026-12-30",
-  "total_gwh": 247.1,
+  "actualizado": "2026-12-30 13:19",
+  "ultimo_dato_xm": "2026-12-25",
+  "manana": "2026-12-31",
+  "total_gwh": 230.3,
   "hora_pico": 18,
   "verificados": [
     {
@@ -112,6 +112,12 @@
       "gradient_boosting": 3.58,
       "red_neuronal": 2.44,
       "semana_pasada": 9.4
+    },
+    {
+      "dia": "2026-12-25",
+      "gradient_boosting": 1.85,
+      "red_neuronal": 1.42,
+      "semana_pasada": 22.51
     }
   ]
 }
